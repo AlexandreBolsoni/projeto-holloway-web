@@ -1,0 +1,308 @@
+@import "tailwindcss";
+
+@theme {
+  --font-sans: "Inter", ui-sans-serif, system-ui, -apple-system, sans-serif;
+  --font-title: "Barlow Condensed", "Arial Narrow", ui-sans-serif, sans-serif;
+}
+
+/* Cores da era ativa. Mudam com o atributo data-era do bloco (página inteira ou só uma faixa). */
+@theme inline {
+  --color-scene: var(--era-scene);
+  --color-ground: var(--era-ground);
+  --color-glow: var(--era-glow);
+  --color-ink: var(--era-ink);
+  --color-muted: var(--era-muted);
+  --color-accent: var(--era-accent);
+  --color-hairline: var(--era-hairline);
+}
+
+/* Segunda Guerra */
+:root,
+[data-era="ww2"] {
+  --era-scene: #1a1005;
+  --era-ground: #1f1c15;
+  --era-glow: #6b3d0c;
+  --era-ink: #efe6cc;
+  --era-muted: #c9c3b0;
+  --era-accent: #ddb04e;
+  --era-hairline: #efe6cc2e;
+  --button-bg: #efe6cc;
+  --button-ink: #1f1c15;
+  --button-border: #efe6cc;
+  --button-radius: 2px;
+}
+
+/* Guerra Fria */
+[data-era="cold_war"] {
+  --era-scene: #07201b;
+  --era-ground: #10211f;
+  --era-glow: #1e5148;
+  --era-ink: #edf1ea;
+  --era-muted: #a6b8b1;
+  --era-accent: #f0924a;
+  --era-hairline: #edf1ea2e;
+  --button-bg: #f0924a;
+  --button-ink: #10211f;
+  --button-border: #f0924a;
+  --button-radius: 30px;
+}
+
+/* Guerra Tecnológica */
+[data-era="tech"] {
+  --era-scene: #0a1626;
+  --era-ground: #080c15;
+  --era-glow: #0b3f73;
+  --era-ink: #f1f7fb;
+  --era-muted: #a3b6cc;
+  --era-accent: #55d3ea;
+  --era-hairline: #f1f7fb2e;
+  --button-bg: transparent;
+  --button-ink: #9be6f4;
+  --button-border: #55d3ea;
+  --button-radius: 4px;
+}
+
+:root {
+  /* Altura do corte diagonal entre faixas */
+  --cut: clamp(44px, 6vw, 88px);
+  /* Margem lateral: cresce em telas muito largas para o conteúdo não se espalhar */
+  --gutter: max(clamp(20px, 6.5vw, 96px), calc((100vw - 1680px) / 2 + 96px));
+  --bleed: max(0px, calc((100vw - 1680px) / 2));
+}
+
+@layer base {
+  html {
+    background-color: var(--era-ground);
+    color: var(--era-ink);
+    color-scheme: dark;
+    font-family: var(--font-sans);
+    -webkit-tap-highlight-color: transparent;
+    -webkit-text-size-adjust: 100%;
+  }
+
+  html:has(dialog[open]) {
+    overflow: hidden;
+  }
+
+  body {
+    min-width: 320px;
+    line-height: 1.5;
+  }
+
+  button,
+  summary,
+  select,
+  label:has(input[type="file"]) {
+    cursor: pointer;
+  }
+
+  button:disabled {
+    cursor: default;
+  }
+
+  :focus-visible {
+    outline: 2px solid var(--era-accent);
+    outline-offset: 4px;
+  }
+
+  ::selection {
+    background-color: var(--era-accent);
+    color: var(--era-ground);
+  }
+}
+
+@layer components {
+  .page-x {
+    padding-inline: var(--gutter);
+  }
+
+  .title {
+    font-family: var(--font-title);
+    font-weight: 600;
+  }
+
+  .button {
+    display: inline-flex;
+    min-height: 58px;
+    align-items: center;
+    justify-content: space-between;
+    gap: 32px;
+    border: 2px solid var(--button-border);
+    border-radius: var(--button-radius);
+    background-color: var(--button-bg);
+    padding-inline: 26px;
+    color: var(--button-ink);
+    font-family: var(--font-title);
+    font-size: 22px;
+    font-weight: 600;
+    line-height: 1;
+    transition: filter 150ms ease-out, background-color 150ms ease-out;
+  }
+
+  .button:hover:not(:disabled) {
+    filter: brightness(1.1);
+  }
+
+  [data-era="tech"] .button:hover:not(:disabled) {
+    background-color: #55d3ea24;
+    filter: none;
+  }
+
+  .button:disabled {
+    opacity: 0.55;
+  }
+
+  .text-link {
+    display: inline-flex;
+    min-height: 44px;
+    align-items: center;
+    gap: 10px;
+    color: var(--era-ink);
+    font-size: 16px;
+    text-align: left;
+    text-decoration-line: underline;
+    text-underline-offset: 5px;
+  }
+
+  .text-link:hover:not(:disabled) {
+    color: var(--era-accent);
+  }
+
+  .field {
+    width: 100%;
+    min-height: 48px;
+    border-bottom: 1px solid color-mix(in srgb, var(--era-ink) 50%, transparent);
+    background: none;
+    color: var(--era-ink);
+    font-size: 18px;
+  }
+
+  .field-area {
+    display: block;
+    width: 100%;
+    margin-top: 8px;
+    padding: 14px 16px;
+    border: 1px solid color-mix(in srgb, var(--era-ink) 50%, transparent);
+    border-radius: 4px;
+    background: none;
+    color: var(--era-ink);
+    font-size: 17px;
+    line-height: 1.5;
+    resize: vertical;
+  }
+
+  .field::placeholder,
+  .field-area::placeholder {
+    color: var(--era-muted);
+    opacity: 1;
+  }
+
+  .field:focus,
+  .field-area:focus {
+    border-color: var(--era-accent);
+    outline: none;
+    box-shadow: 0 1px 0 var(--era-accent);
+  }
+
+  select.field option {
+    background-color: var(--era-ground);
+  }
+
+  /* Cena iluminada: a borda some no fundo, sem moldura */
+  .scene {
+    position: relative;
+    min-width: 0;
+    flex: 1 1 520px;
+    overflow: hidden;
+    mask-image: linear-gradient(var(--scene-side), transparent 2%, #000 38%),
+      linear-gradient(transparent, #000 22%, #000 72%, transparent);
+    mask-repeat: no-repeat;
+    mask-composite: intersect;
+  }
+
+  .scene-hero {
+    --scene-side: 90deg;
+    margin-top: clamp(-100px, calc(-42px - 4vw), -56px);
+    margin-right: var(--bleed);
+    aspect-ratio: 780 / 880;
+    clip-path: inset(0 0 0 3px);
+  }
+
+  .scene-band {
+    --scene-side: 270deg;
+    margin-left: var(--bleed);
+    aspect-ratio: 780 / 690;
+    clip-path: inset(0 3px 0 0);
+  }
+
+  /* Em telas muito largas a cena não encosta mais na borda: apaga dos dois lados */
+  @media (min-width: 1681px) {
+    .scene {
+      mask-image: linear-gradient(90deg, transparent 2%, #000 30%, #000 80%, transparent 98%),
+        linear-gradient(transparent, #000 22%, #000 72%, transparent);
+    }
+  }
+
+  .band-both {
+    clip-path: polygon(0 var(--cut), 100% 0, 100% calc(100% - var(--cut)), 0 100%);
+  }
+
+  .band-top {
+    clip-path: polygon(0 var(--cut), 100% 0, 100% 100%, 0 100%);
+  }
+}
+
+.no-scrollbar {
+  scrollbar-width: none;
+}
+
+.no-scrollbar::-webkit-scrollbar {
+  display: none;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  html {
+    scroll-behavior: smooth;
+  }
+
+  .scene-dust {
+    animation: scene-dust 11s linear infinite;
+  }
+
+  .scene-light {
+    animation: scene-light 6.5s ease-in-out infinite alternate;
+  }
+
+  .scene-hover {
+    animation: scene-hover 3.4s ease-in-out infinite alternate;
+  }
+}
+
+@keyframes scene-dust {
+  from {
+    transform: translate(0, 40px);
+  }
+  to {
+    transform: translate(30px, -380px);
+  }
+}
+
+@keyframes scene-light {
+  from {
+    transform: translateX(-60px);
+    opacity: 0.55;
+  }
+  to {
+    transform: translateX(70px);
+    opacity: 1;
+  }
+}
+
+@keyframes scene-hover {
+  from {
+    transform: translateY(-5px);
+  }
+  to {
+    transform: translateY(6px);
+  }
+}
