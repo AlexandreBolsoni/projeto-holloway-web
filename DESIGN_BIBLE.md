@@ -81,7 +81,7 @@ As cenas ficam em `src/assets/cenas` e as miniaturas em `src/assets/minis`. Toda
 - Textos e dados fixos ficam em `src/data/mockData.ts`. Versão, tamanho e data do APK são lidos do GitHub; os valores do arquivo só aparecem se essa consulta falhar.
 - A cada versão nova, acrescente a entrada em `CHANGELOG` e troque as imagens em `public/screenshots`.
 - Não invente jogadores, curtidas, comentários nem números. No fórum só aparecem os avisos fixados do Alto Comando, as imagens reais do jogo e o que as pessoas publicaram.
-- Os valores da página Apoiar são os arrecadados de verdade.
+- Valores, metas e nomes da página Apoiar vêm do APOIA.se. O robô `scripts/sync-support.mjs` lê a campanha a cada meia hora (`.github/workflows/apoio.yml`) e grava `apoio.json` no ramo `dados`. Se a leitura falhar, a página não mostra valor nenhum. O APOIA.se não divulga quanto cada pessoa doou.
 
 ## 9. O que evitar
 

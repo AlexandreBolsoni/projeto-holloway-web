@@ -62,22 +62,11 @@ export interface ChangelogRelease {
   items: string[];
 }
 
-export interface FundingGoal {
-  id: 'play_store' | 'app_store';
-  storeName: string;
-  targetUsd: number;
-  currentUsd: number;
-  description: string;
-}
-
 export interface SupportConfig {
-  totalRaisedUsd: number;
-  totalTargetUsd: number;
   apoiaseUrl: string;
   paymentMethods: string;
   destinationTitle: string;
   destinationText: string;
-  goals: FundingGoal[];
 }
 
 /** Imagem do próprio jogo na aba Imagens do fórum, visível mesmo sem conta. */
@@ -346,31 +335,13 @@ export const CHANGELOG: ChangelogRelease[] = [
   },
 ];
 
+/** Valores, metas e apoiadores não ficam aqui: vêm do APOIA.se (lib/useSupportFeed.ts). */
 export const SUPPORT_DATA: SupportConfig = {
-  totalRaisedUsd: 53,
-  totalTargetUsd: 124,
   apoiaseUrl: 'https://apoia.se/projetoholloway',
   paymentMethods: 'Pix ou cartão',
   destinationTitle: 'Para onde vai',
   destinationText:
-    'O jogo é gratuito e independente. Todo valor arrecadado paga as taxas que o Google e a Apple cobram para publicar.',
-  goals: [
-    {
-      id: 'play_store',
-      storeName: 'Google Play',
-      targetUsd: 25,
-      currentUsd: 25,
-      description:
-        'Taxa única. Instalar em um toque e receber as atualizações sozinho no Android.',
-    },
-    {
-      id: 'app_store',
-      storeName: 'App Store',
-      targetUsd: 99,
-      currentUsd: 28,
-      description: 'Taxa por ano. Abrir os testes e publicar para iPhone e iPad.',
-    },
-  ],
+    'O jogo é gratuito e independente. O apoio mensal paga as taxas das lojas do Google e da Apple e, depois, melhorias no jogo.',
 };
 
 export const COMMUNITY_FILTERS: { id: CommunityFilterId; label: string }[] = [
