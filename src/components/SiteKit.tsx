@@ -1,4 +1,5 @@
 import type { ReactNode } from 'react';
+import seal from '../assets/marca/selo.svg';
 import { type EraId, type PageId } from '../data/mockData';
 import { formatVersion, useGithubRelease } from '../lib/useGithubRelease';
 import { EraNav } from './EraNav';
@@ -137,9 +138,12 @@ export function SiteFooter({ era }: { era: EraId }) {
   return (
     <footer
       data-era={era}
-      className="page-x flex flex-wrap justify-between gap-x-8 gap-y-2 bg-ground pt-7 pb-9 text-sm text-muted"
+      className="page-x flex flex-wrap items-center justify-between gap-x-8 gap-y-3 bg-ground pt-7 pb-9 text-sm text-muted"
     >
-      <span>Projeto Holloway, estratégia geopolítica independente feita no Brasil</span>
+      <span className="flex items-center gap-3.5">
+        <img src={seal} alt="" width={44} height={44} loading="lazy" className="flex-none" />
+        Projeto Holloway, estratégia geopolítica independente feita no Brasil
+      </span>
       <span>Versão {formatVersion(release.version)}</span>
     </footer>
   );

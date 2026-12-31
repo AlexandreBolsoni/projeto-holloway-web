@@ -1,6 +1,6 @@
 # Guia visual e de conteúdo do site do Projeto Holloway
 
-Este guia descreve a identidade visual adotada em 30 de dezembro de 2026, a mesma do aplicativo na versão 1.2.0. Ele substitui o guia anterior (cards, estrela militar, uma fonte de título por era).
+Este guia descreve a identidade visual adotada em 30 de dezembro de 2026, a mesma do aplicativo. A logo e o ícone são os da versão 1.2.1. Ele substitui o guia anterior (cards, estrela militar, uma fonte de título por era).
 
 A regra de "simetria bilateral estrita" do `AGENT_RULES.md` era do visual antigo. No visual novo, o texto fica à esquerda e a cena fica à direita. Onde os dois arquivos discordarem sobre aparência, vale este.
 
@@ -47,7 +47,19 @@ O botão principal também muda: creme e reto na Segunda Guerra, laranja e arred
 - Maiúscula só no começo da frase e em nomes próprios.
 - Texto corrido com 16 px ou mais. Datas e legendas, 14 ou 15 px.
 
-## 5. Peças prontas
+## 5. Logo e ícone
+
+O H é uma coluna (governo) e um míssil (guerra), com uma estrela no meio. Os arquivos vêm do jogo e ficam em `src/assets/marca`.
+
+- `logo.webp`: logo em 3D. Só no topo da página "O jogo", no lugar do título.
+- `logo-chapada.webp`: menu do topo, em todas as páginas.
+- `selo.svg`: rodapé.
+- `public/icon.svg`, `icon_192.png` e `icon.png`: aba do navegador e atalho no celular. É sempre o selo chapado, nunca o 3D.
+- `public/compartilhar.jpg`: imagem que aparece quando alguém manda o link (1200 × 630).
+
+Este item vale no lugar da regra do `AGENT_RULES.md` que pedia só o nome escrito como logo.
+
+## 6. Peças prontas
 
 - `SiteKit.tsx`: `Hero` (topo com cena), `Scene`, `Shelf` (itens em pé sobre uma linha), `PageTitle`, `SectionTitle`, `SiteFooter`.
 - `index.css`: `.page-x` (margem lateral), `.button`, `.text-link`, `.field`, `.field-area`, `.band-both` e `.band-top` (corte diagonal).
@@ -57,21 +69,21 @@ O botão principal também muda: creme e reto na Segunda Guerra, laranja e arred
 
 As cenas ficam em `src/assets/cenas` e as miniaturas em `src/assets/minis`. Todas vêm do jogo: quando o jogo trocar a arte, troque aqui também.
 
-## 6. Tamanhos de tela
+## 7. Tamanhos de tela
 
 - De 320 px até telas muito largas, sem rolagem lateral na página.
 - No celular, a cena vem antes do texto e o botão principal aparece na primeira tela.
 - Área de toque de 44 px ou mais.
 - As animações da cena param quando a pessoa pede menos movimento no aparelho.
 
-## 7. Conteúdo
+## 8. Conteúdo
 
 - Textos e dados fixos ficam em `src/data/mockData.ts`. Versão, tamanho e data do APK são lidos do GitHub; os valores do arquivo só aparecem se essa consulta falhar.
 - A cada versão nova, acrescente a entrada em `CHANGELOG` e troque as imagens em `public/screenshots`.
 - Não invente jogadores, curtidas, comentários nem números. No fórum só aparecem os avisos fixados do Alto Comando, as imagens reais do jogo e o que as pessoas publicaram.
 - Os valores da página Apoiar são os arrecadados de verdade.
 
-## 8. O que evitar
+## 9. O que evitar
 
 - Cara de painel administrativo ou de página de startup: grades de cards iguais, selos, etiquetas em maiúsculas.
 - Propaganda exagerada ("jornada épica", "revolucionário"). Escreva em português direto.

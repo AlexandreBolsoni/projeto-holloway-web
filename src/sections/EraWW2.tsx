@@ -1,6 +1,7 @@
 import { Download, Heart, MessageSquare } from 'lucide-react';
 import heliScene from '../assets/cenas/heli2.webp';
 import tankScene from '../assets/cenas/tank1.webp';
+import gameLogo from '../assets/marca/logo.webp';
 import jetMini from '../assets/minis/aircraft2.webp';
 import shipMini from '../assets/minis/ship3.webp';
 import tankMini from '../assets/minis/tank1.webp';
@@ -8,7 +9,6 @@ import { Link } from '../components/Link';
 import { ScreenshotStrip } from '../components/ScreenshotStrip';
 import {
   Hero,
-  PageTitle,
   Scene,
   SectionTitle,
   Shelf,
@@ -35,7 +35,16 @@ export function EraWW2() {
     <>
       <main>
         <Hero page="game" sceneSrc={tankScene}>
-          <PageTitle>{GAME_PAGE.title}</PageTitle>
+          <h1 className="w-full max-w-[600px]">
+            <img
+              src={gameLogo}
+              alt={GAME_PAGE.title}
+              width={1194}
+              height={316}
+              fetchPriority="high"
+              className="h-auto w-full"
+            />
+          </h1>
           <p className="max-w-[500px] text-xl leading-[1.55] text-pretty text-muted">
             {GAME_PAGE.intro}
           </p>

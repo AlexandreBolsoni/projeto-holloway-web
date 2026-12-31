@@ -255,9 +255,9 @@ export const GAME_PAGE: GamePageData = {
 
 /** Usado até a resposta do GitHub chegar, ou se ela falhar (ver useGithubRelease). */
 export const APK_RELEASE: ApkReleaseInfo = {
-  version: 'v1.2.0',
-  releaseDate: '30 dez 2026',
-  sizeLabel: '148,8 MB',
+  version: 'v1.2.1',
+  releaseDate: '31 dez 2026',
+  sizeLabel: '147,7 MB',
   minAndroid: 'Android 8.0',
   downloadUrl:
     'https://github.com/AlexandreBolsoni/projeto-holloway/releases/latest/download/ProjetoHolloway.apk',
@@ -282,6 +282,16 @@ export const INSTALL_STEPS: TextBlock[] = [
 ];
 
 export const CHANGELOG: ChangelogRelease[] = [
+  {
+    version: 'v1.2.1',
+    date: '31 dez 2026',
+    title: 'Ícone e logo novos',
+    items: [
+      'Ícone novo: o selo do governo, com o H formado por uma coluna e um míssil.',
+      'Logo nova na abertura, no menu e no carregamento, com uma versão para cada época.',
+      'Selo do governo na posse, no relatório do turno, nas crises e nas vitórias.',
+    ],
+  },
   {
     version: 'v1.2.0',
     date: '30 dez 2026',
