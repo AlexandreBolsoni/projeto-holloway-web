@@ -1,0 +1,23 @@
+{
+  "checkedAt": "2027-01-02T14:26:30.077Z",
+  "monthlyBrl": 0,
+  "supporterCount": 0,
+  "goals": [
+    {
+      "title": "Lançamento na Google Play Store",
+      "description": "Com esse valor mensal, conseguimos juntar rapidamente a taxa única de US$ 25 da Google Play Store (já descontando taxas e câmbio) para colocar o Projeto Holloway oficialmente no Android, além de manter os custos básicos do projeto.",
+      "monthlyBrl": 70
+    },
+    {
+      "title": "Manutenção anual na Apple App Store",
+      "description": "A Apple cobra US$ 99 todo ano para manter o jogo no ar. Batendo essa meta mensal, garantimos uma reserva fixa para pagar a anuidade do iOS sem risco de o jogo ser removido da loja, cobrindo também as taxas da plataforma e hospedagem do site.",
+      "monthlyBrl": 120
+    },
+    {
+      "title": "Melhorias, traduções e atualizações mais rápidas",
+      "description": "Com as duas lojas garantidas, esse valor permite investir diretamente na qualidade do jogo: melhorias visuais, efeitos sonoros, tradução para outros idiomas e mais tempo dedicado para criar novas mecânicas e eventos históricos.",
+      "monthlyBrl": 250
+    }
+  ],
+  "supporters": []
+}
